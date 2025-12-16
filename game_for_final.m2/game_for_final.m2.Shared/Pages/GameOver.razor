@@ -1,0 +1,67 @@
+﻿@page "/gameover"
+@using game_for_final.m2.Shared.Models
+@using game_for_final.m2.Shared.Services
+@inject GameState GameState
+@inject ScoreService ScoreService
+@inject NavigationManager Nav
+
+<div class="gameover-page"
+     style="background: linear-gradient(to bottom, @GameState.TopColor, @GameState.BottomColor);">
+
+    <div class="gameover-layout">
+
+        <div class="left-section">
+
+            <div class="player-info">
+                <p><strong>Player:</strong> @GameState.PlayerName</p>
+                <p><strong>Score:</strong> @GameState.Score</p>
+            </div>
+
+            <button class="btn-playagain" @onclick="GoToStart">
+                Play Again
+            </button>
+
+        </div>
+
+        <div class="right-section">
+
+            <h3 class="top-scores-title">Top 10 Scores</h3>
+
+            <ol class="score-list">
+                @for (int i = 0; i < ScoreService.TopScores.Count; i++)
+                {
+                    var entry = ScoreService.TopScores[i];
+                    var rankClass = i switch
+                    {
+                        0 => "rank-gold",
+                        1 => "rank-silver",
+                        2 => "rank-bronze",
+                        _ => ""
+                    };
+
+                    <li class="@rankClass">
+                        @entry.PlayerName - @entry.Score
+                    </li>
+                }
+            </ol>
+
+        </div>
+
+    </div>
+
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        if (!string.IsNullOrWhiteSpace(GameState.PlayerName))
+        {
+            ScoreService.AddScore(GameState.PlayerName, GameState.Score);
+        }
+    }
+
+    private void GoToStart()
+    {
+        Nav.NavigateTo("/");
+    }
+}

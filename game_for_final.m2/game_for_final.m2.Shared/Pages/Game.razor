@@ -1,0 +1,31 @@
+﻿@page "/game"
+@using game_for_final.m2.Shared.ViewModels
+@using game_for_final.m2.Shared.Models
+@inject GameViewModel VM
+@inject GameState GameState
+
+<div class="game-page"
+     style="background: linear-gradient(to bottom, @GameState.TopColor, @GameState.BottomColor);">
+
+    <div class="score-board">
+        Score: @VM.Score
+    </div>
+
+    @if (VM.BallVisible)
+    {
+        <div class="ball"
+             @onclick="ClickBall"
+             style="left:@($"{VM.BallX}px"); top:@($"{VM.BallY}px");">
+        </div>
+    }
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        VM.PropertyChanged += (_, __) => InvokeAsync(StateHasChanged);
+        _ = VM.StartAsync();
+    }
+
+    void ClickBall() => VM.ClickBall();
+}

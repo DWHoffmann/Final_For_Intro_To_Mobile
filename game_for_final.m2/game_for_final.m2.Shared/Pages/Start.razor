@@ -1,0 +1,55 @@
+﻿@page "/"
+@using game_for_final.m2.Shared.Models
+@using game_for_final.m2.Shared.ViewModels
+@inject StartViewModel VM
+@inject GameState GameState
+@inject NavigationManager Nav
+
+<div class="start-page" style="--top-color: @TopColor; --bottom-color: @BottomColor;">
+    <h3>Enter Your Name</h3>
+
+    <input @bind="VM.PlayerName" placeholder="Your name..." />
+    <button disabled="@(!VM.CanStart)" @onclick="StartGame">Start</button>
+
+    <div class="gradient-controls">
+        <label>
+            Top Color:
+            <input type="color" @bind="TopColor" @oninput="UpdateColors" />
+        </label>
+        <label>
+            Bottom Color:
+            <input type="color" @bind="BottomColor" @oninput="UpdateColors" />
+        </label>
+    </div>
+
+    <div class="instructions">
+        After starting the game, click the black dots to score points.
+    </div>
+</div>
+
+@code {
+    private string TopColor { get; set; }
+    private string BottomColor { get; set; }
+
+    protected override void OnInitialized()
+    {
+        TopColor = string.IsNullOrEmpty(GameState.TopColor) ? "#ff9a9e" : GameState.TopColor;
+        BottomColor = string.IsNullOrEmpty(GameState.BottomColor) ? "#fad0c4" : GameState.BottomColor;
+    }
+
+    private void UpdateColors()
+    {
+        GameState.TopColor = TopColor;
+        GameState.BottomColor = BottomColor;
+    }
+
+    void StartGame()
+    {
+        GameState.PlayerName = VM.PlayerName;
+        GameState.Score = 0;
+        // Save gradient colors
+        GameState.TopColor = TopColor;
+        GameState.BottomColor = BottomColor;
+        Nav.NavigateTo("/game");
+    }
+}

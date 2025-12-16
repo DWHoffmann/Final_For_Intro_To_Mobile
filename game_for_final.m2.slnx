@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="game_for_final.m2/game_for_final.m2.Shared/game_for_final.m2.Shared.csproj" />
+  <Project Path="game_for_final.m2/game_for_final.m2.Web/game_for_final.m2.Web.csproj" />
+  <Project Path="game_for_final.m2/game_for_final.m2/game_for_final.m2.csproj">
+    <Deploy />
+  </Project>
+</Solution>
